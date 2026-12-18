@@ -581,17 +581,14 @@ public class ReenrollmentTests : BaseJobTest<ReenrollmentTests>
             .Setup(c => c.GetPendingChange("99", "100", It.IsAny<string>()))
             .Returns(_fakeChange);
         _mockClient
-            .SetupSequence(c => c.AcknowledgeWarnings("99", "100"))
-            .Throws(MakeHttpException(HttpStatusCode.NotFound))
-            .Throws(MakeHttpException(HttpStatusCode.NotFound))
-            .Throws(MakeHttpException(HttpStatusCode.NotFound))
+            .Setup(c => c.AcknowledgeWarnings("99", "100"))
             .Throws(MakeHttpException(HttpStatusCode.NotFound));
 
         var result = GetReenrollmentClass().ProcessJob(MakeReenrollmentConfig(), _mockReenrollmentCSR.Object);
 
         Assert.Equal(OrchestratorJobStatusJobResult.Warning, result.Result);
         Assert.Contains("Maximum retries reached and the deployment warnings could not be acknowledged. Certificate may not be deployed.", result.FailureMessage);
-        _mockTimerService.Verify(t => t.DelayBySeconds(20), Times.Exactly(4));
+        _mockTimerService.Verify(t => t.DelayBySeconds(20), Times.Exactly(10));
     }
     
     #endregion

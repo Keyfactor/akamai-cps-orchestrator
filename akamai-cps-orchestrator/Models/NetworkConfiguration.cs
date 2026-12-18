@@ -19,8 +19,8 @@ namespace Keyfactor.Orchestrator.Extensions.AkamaiCpsOrchestrator.Models
         public string[] disallowedTlsVersions { get; set; } = new string[0];
         public DnsNameSettings dnsNameSettings { get; set; } = new DnsNameSettings();
         public string geography { get; set; } = "core";
-        public string preferredCiphers { get; set; } = "ak-akamai-default";
-        public string mustHaveCiphers { get; set; } = "ak-akamai-default";
+        public string? preferredCiphers { get; set; } = null;
+        public string? mustHaveCiphers { get; set; } = null;
         public string secureNetwork { get; set; } = "standard-tls";
         public bool sniOnly { get; set; } = true;
         public bool quicEnabled { get; set; } = false;
