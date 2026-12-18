@@ -1,3 +1,11 @@
+# 2.1.3
+## Fixes
+- Update the deployment network configuration for enrollments to allow Akamai to choose the default cipher profile
+
+## Features
+- Bump the maximum retry attempts for fetching CSR from Akamai to 10.
+- Bump the maximum retry attempts for acknowledging deployment warnings to 10.
+
 # 2.1.2
 ## Features
 - Added ODKG workflow example to repository

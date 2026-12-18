@@ -436,13 +436,13 @@ namespace Keyfactor.Orchestrator.Extensions.AkamaiCpsOrchestrator.Jobs
         }
 
         /// <summary>
-        /// Polls Akamai for the CSR up to 5 times, waiting 30 seconds between attempts.
+        /// Polls Akamai for the CSR up to 10 times, waiting 30 seconds between attempts.
         /// Returns null if all retries are exhausted without a result.
         /// Non-404 exceptions propagate to the caller immediately.
         /// </summary>
         private string FetchCsrWithRetry(IAkamaiClient client, string enrollmentId, string changeId, string keyType)
         {
-            const int maxAttempts = 5;
+            const int maxAttempts = 10;
             _logger.LogDebug("Fetching CSR for enrollment {enrollmentId}, change {changeId}, keyType {keyType} (up to {maxAttempts} attempts).",
                 enrollmentId, changeId, keyType, maxAttempts);
 
@@ -515,12 +515,12 @@ namespace Keyfactor.Orchestrator.Extensions.AkamaiCpsOrchestrator.Jobs
         }
 
         /// <summary>
-        /// Acknowledges Akamai deployment warnings up to 4 times, waiting 20 seconds between attempts.
+        /// Acknowledges Akamai deployment warnings up to 10 times, waiting 20 seconds between attempts.
         /// Returns false if all retries are exhausted. Non-404 exceptions propagate to the caller.
         /// </summary>
         private bool AcknowledgeWarningsWithRetry(IAkamaiClient client, string enrollmentId, string changeId)
         {
-            const int maxAttempts = 4;
+            const int maxAttempts = 10;
             _logger.LogDebug("Acknowledging deployment warnings for enrollment {enrollmentId}, change {changeId} (up to {maxAttempts} attempts).",
                 enrollmentId, changeId, maxAttempts);
 
